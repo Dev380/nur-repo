@@ -47,13 +47,6 @@
       )
     );
     packages = forAllSystems (system: nixpkgs.lib.filterAttrs (_: v: nixpkgs.lib.isDerivation v) self.legacyPackages.${system});
-
-    # Both a set of modules (NUR's convention) and a single module. This is a
-    # NixOS module, not a home-manager one: the service needs systemd, PipeWire
-    # and a system-wide capability wrapper.
-    modules.dfmic = import ./modules/dfmic.nix;
-    nixosModules.dfmic = self.modules.dfmic;
-    nixosModules.default = self.nixosModules.dfmic;
     ciJobs = let
       lib = nixpkgs.lib;
       isBuildable = platform: p: ((!p.meta.broken) && (lib.meta.availableOn {system = platform;} p));
